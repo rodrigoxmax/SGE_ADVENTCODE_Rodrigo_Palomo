@@ -8,8 +8,6 @@ with open(ruta,"r", encoding="utf-8") as f:
     for letras in list(str(f.read())):
         lista.append(letras)
 
-for letra in lista:
-    print(letra)
 
 for i in lista:
     if posicion_actual=='r':
@@ -127,3 +125,39 @@ for i in lista:
                 movimientos+=5
                 posicion_actual=i
 print(movimientos)
+
+
+#Parte 2 
+
+
+lista2=[]
+
+CICLO="roygbv"
+COLORES_VALIDOS=set(CICLO)
+for i in lista:
+    if i in COLORES_VALIDOS:
+        lista2.append(i)
+
+
+def distancia(actual,destino):
+    d=(CICLO.index(destino)-CICLO.index(actual)) %6
+    if d==0:
+        return 6
+    else:
+        return d
+
+total=0
+while lista2:
+    mejor_letra=None
+    mejor_dist=-1
+    for letra in lista2:
+        d= distancia(posicion_actual,letra)
+        if d>mejor_dist:
+            mejor_dist=d
+            mejor_letra=letra
+    total+=mejor_dist
+    posicion_actual=mejor_letra
+    lista2.remove(mejor_letra)
+
+print(total)
+    
